@@ -388,6 +388,47 @@
 
 .gaig-preview__actions { display: flex; gap: 8px; align-items: center; flex-shrink: 0; }
 
+.gaig-rendered-preview {
+    padding: 20px 24px;
+    border-bottom: 1px solid var(--gaig-border);
+}
+
+.gaig-rendered-preview__header {
+    display: flex;
+    justify-content: space-between;
+    gap: 12px;
+    align-items: flex-start;
+    margin-bottom: 14px;
+}
+
+.gaig-rendered-preview__copy {
+    margin: 0;
+    color: var(--gaig-text-muted);
+    font-size: 0.78rem;
+    line-height: 1.5;
+    max-width: 720px;
+}
+
+.gaig-rendered-preview__frame {
+    width: 100%;
+    min-height: 360px;
+    border: 1px solid var(--gaig-border);
+    border-radius: 8px;
+    background: #ffffff;
+    box-shadow: inset 0 0 0 1px rgba(0,0,0,0.03);
+}
+
+.gaig-rendered-preview__error {
+    padding: 14px 16px;
+    border-radius: 8px;
+    border: 1px solid rgba(255,95,95,0.3);
+    background: rgba(255,95,95,0.08);
+    color: #ffb0b0;
+    font-family: var(--gaig-font-mono);
+    font-size: 0.74rem;
+    line-height: 1.6;
+}
+
 /* Save button */
 .gaig-save-btn.components-button {
     font-family: var(--gaig-font-ui) !important;
@@ -700,7 +741,9 @@
     font-size:   1rem;
     font-weight: 700;
     margin:      0 0 12px;
+    color: var(--gaig-text);
 }
+
 
 .gaig-settings__info {
     font-size:   0.82rem;
@@ -903,6 +946,14 @@
 /* Responsive header */
 @media (max-width: 860px) {
     .gaig-header__center { display: none; }
+    .gaig-preview__header {
+        flex-direction: column;
+    }
+    .gaig-preview__actions {
+        width: 100%;
+        justify-content: flex-start;
+        flex-wrap: wrap;
+    }
     .gaig-reference__header {
         flex-direction: column;
     }

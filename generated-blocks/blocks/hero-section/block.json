@@ -5,15 +5,19 @@
     "version": "1.0.0",
     "title": "Hero Section",
     "category": "media",
-    "description": "A responsive hero section with title, description, buttons, and an image.",
+    "description": "A hero section with a title, description, two buttons, and an optional image with a quote.",
     "attributes": {
         "tagline": {
             "type": "string",
             "default": "PREMIUM STRATEGY"
         },
-        "title": {
+        "titlePart1": {
             "type": "string",
-            "default": "Elevate Your Vision"
+            "default": "Elevate Your"
+        },
+        "titlePart2": {
+            "type": "string",
+            "default": "Vision"
         },
         "description": {
             "type": "string",
@@ -23,7 +27,7 @@
             "type": "string",
             "default": "Get Started"
         },
-        "button1Url": {
+        "button1Link": {
             "type": "string",
             "default": "#"
         },
@@ -31,7 +35,10 @@
             "type": "string",
             "default": "View Portfolio"
         },
-        "button2Url": "string",
+        "button2Link": {
+            "type": "string",
+            "default": "#"
+        },
         "imageUrl": {
             "type": "string",
             "default": ""
@@ -44,7 +51,11 @@
             "type": "string",
             "default": "\"Architecture starts when you carefully put two bricks together. There it begins.\""
         },
-        "quoteIcon": {
+        "quoteIconUrl": {
+            "type": "string",
+            "default": ""
+        },
+        "quoteIconAlt": {
             "type": "string",
             "default": ""
         }

@@ -16,12 +16,17 @@ class GAIG_Admin_Page {
     }
 
     public static function render_page(): void {
+        $script_path = GAIG_Plugin_Config::plugin_dir() . 'admin/app.js';
+        $style_path  = GAIG_Plugin_Config::plugin_dir() . 'admin/app.css';
+        $script_ver  = file_exists( $script_path ) ? (string) filemtime( $script_path ) : GAIG_Plugin_Config::VERSION;
+        $style_ver   = file_exists( $style_path ) ? (string) filemtime( $style_path ) : GAIG_Plugin_Config::VERSION;
+
         // Enqueue our admin app
         wp_enqueue_script(
             'gaig-admin-app',
             GAIG_Plugin_Config::plugin_url() . 'admin/app.js',
             [ 'wp-element', 'wp-components', 'wp-api-fetch', 'wp-i18n' ],
-            GAIG_Plugin_Config::VERSION,
+            $script_ver,
             true
         );
 
@@ -29,7 +34,7 @@ class GAIG_Admin_Page {
             'gaig-admin-style',
             GAIG_Plugin_Config::plugin_url() . 'admin/app.css',
             [ 'wp-components' ],
-            GAIG_Plugin_Config::VERSION
+            $style_ver
         );
 
         // Pass data to JS

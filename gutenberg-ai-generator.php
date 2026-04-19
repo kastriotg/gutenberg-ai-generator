@@ -4,7 +4,7 @@
  * Plugin URI:  https://example.com/gutenberg-ai-generator
  * Description: Generate Gutenberg blocks from natural language prompts — supports Anthropic Claude & OpenAI GPT-4o.
  * Version:     2.0.0
- * Author:      Your Name
+ * Author:      Kastriot Gashi
  * License:     GPL-2.0+
  * Text Domain: gutenberg-ai-generator
  */

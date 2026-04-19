@@ -2,7 +2,7 @@
  * Gutenberg AI Block Generator - Admin App
  */
 (function () {
-    const { createElement: el, useState, useEffect } = wp.element;
+    const { createElement: el, useState, useEffect, useRef } = wp.element;
     const { Spinner, Button, TextareaControl, TextControl, Notice } = wp.components;
     const apiFetch = wp.apiFetch;
 
@@ -16,6 +16,301 @@
     };
 
     function cx(...args) { return args.filter(Boolean).join(' '); }
+
+    const PREVIEW_BASE_CSS = `
+        html, body {
+            margin: 0;
+            padding: 0;
+            background: #ffffff;
+            color: #111827;
+            font-family: Arial, sans-serif;
+        }
+
+        body {
+            min-height: 100%;
+        }
+
+        #gaig-preview-root {
+            padding: 24px;
+        }
+
+        img {
+            max-width: 100%;
+            height: auto;
+        }
+    `;
+
+    function titleCase(value) {
+        return String(value || '')
+            .replace(/[-_]+/g, ' ')
+            .replace(/\s+/g, ' ')
+            .trim()
+            .replace(/\b\w/g, ch => ch.toUpperCase());
+    }
+
+    function buildPreviewAttributes(attributeDefs) {
+        return Object.entries(attributeDefs || {}).reduce((acc, [name, def]) => {
+            if (def && Object.prototype.hasOwnProperty.call(def, 'default')) {
+                acc[name] = def.default;
+                return acc;
+            }
+
+            switch (def?.type) {
+                case 'string':
+                    acc[name] = titleCase(name);
+                    break;
+                case 'number':
+                case 'integer':
+                    acc[name] = 3;
+                    break;
+                case 'boolean':
+                    acc[name] = true;
+                    break;
+                case 'array':
+                    acc[name] = [];
+                    break;
+                case 'object':
+                    acc[name] = {};
+                    break;
+                default:
+                    acc[name] = '';
+                    break;
+            }
+
+            return acc;
+        }, {});
+    }
+
+    function PreviewRichTextContent({ tagName = 'div', value = '', className }) {
+        return el(tagName, {
+            className,
+            dangerouslySetInnerHTML: { __html: value || '' },
+        });
+    }
+
+    function PreviewRichText({ tagName = 'div', value = '', className, placeholder }) {
+        return el(tagName, {
+            className,
+            dangerouslySetInnerHTML: { __html: value || placeholder || '' },
+        });
+    }
+
+    function PreviewButton({ children, className, href, style, onClick }) {
+        const tagName = href ? 'a' : 'button';
+        return el(tagName, {
+            className,
+            href: href || undefined,
+            style,
+            onClick: onClick || undefined,
+            type: href ? undefined : 'button',
+        }, children);
+    }
+
+    function PreviewTextControl({ label, value, help, className }) {
+        return el('label', { className: className || '' },
+            label && el('span', { style: { display: 'block', marginBottom: '6px', fontSize: '12px', color: '#4b5563' } }, label),
+            el('input', {
+                type: 'text',
+                value: value || '',
+                readOnly: true,
+                style: {
+                    width: '100%',
+                    padding: '8px 10px',
+                    border: '1px solid #d1d5db',
+                    borderRadius: '6px',
+                    background: '#f9fafb',
+                },
+            }),
+            help && el('small', { style: { display: 'block', marginTop: '6px', color: '#6b7280' } }, help)
+        );
+    }
+
+    function PreviewPanelBody({ title, children }) {
+        return el('section', {
+            style: {
+                marginBottom: '16px',
+                padding: '14px',
+                border: '1px solid #e5e7eb',
+                borderRadius: '8px',
+                background: '#ffffff',
+            },
+        },
+            title && el('h4', { style: { margin: '0 0 12px', fontSize: '14px' } }, title),
+            children
+        );
+    }
+
+    function PreviewInspectorControls() {
+        return null;
+    }
+
+    function PreviewMediaUploadCheck({ children }) {
+        return typeof children === 'function' ? children({}) : children || null;
+    }
+
+    function PreviewMediaUpload({ render }) {
+        if (typeof render !== 'function') {
+            return null;
+        }
+
+        return render({
+            open: function() {},
+        });
+    }
+
+    function createPreviewBlockProps(extraProps) {
+        return {
+            className: 'wp-block-gaig-preview',
+            ...(extraProps || {}),
+        };
+    }
+
+    function buildPreviewProps(attributeDefs) {
+        const attributes = buildPreviewAttributes(attributeDefs);
+        return {
+            attributes,
+            setAttributes: function() {},
+            className: 'wp-block-gaig-preview',
+            clientId: 'gaig-preview',
+            context: {},
+            isSelected: false,
+            style: {},
+        };
+    }
+
+    function executePreviewBody(functionBody, props) {
+        const useBlockProps = function(extraProps) {
+            return createPreviewBlockProps(extraProps);
+        };
+        const PreviewRichTextShim = function(previewProps) {
+            return PreviewRichText(previewProps);
+        };
+
+        useBlockProps.save = function(extraProps) {
+            return createPreviewBlockProps(extraProps);
+        };
+
+        PreviewRichTextShim.Content = PreviewRichTextContent;
+        PreviewRichTextShim.__experimentalContent = PreviewRichTextContent;
+
+        const renderFn = new Function(
+            'props',
+            'helpers',
+            `
+            props = props || {};
+            props.attributes = props.attributes || {};
+            props.context = props.context || {};
+            props.style = props.style || {};
+            var attributes = props.attributes;
+            var setAttributes = props.setAttributes || function(){};
+            var el = helpers.el;
+            var Fragment = helpers.Fragment;
+            var RichText = helpers.RichText;
+            var MediaUpload = helpers.MediaUpload;
+            var MediaUploadCheck = helpers.MediaUploadCheck;
+            var InspectorControls = helpers.InspectorControls;
+            var PanelBody = helpers.PanelBody;
+            var TextControl = helpers.TextControl;
+            var Button = helpers.Button;
+            var useBlockProps = helpers.useBlockProps;
+            var __ = helpers.__;
+            ${functionBody}
+            `
+        );
+
+        return renderFn(props, {
+            el,
+            Fragment: wp.element.Fragment,
+            RichText: PreviewRichTextShim,
+            MediaUpload: PreviewMediaUpload,
+            MediaUploadCheck: PreviewMediaUploadCheck,
+            InspectorControls: PreviewInspectorControls,
+            PanelBody: PreviewPanelBody,
+            TextControl: PreviewTextControl,
+            Button: PreviewButton,
+            useBlockProps,
+            __: function(text) {
+                return text;
+            },
+        });
+    }
+
+    function RenderedPreview({ blockData }) {
+        const iframeRef = useRef(null);
+        const [error, setError] = useState('');
+
+        useEffect(() => {
+            const iframe = iframeRef.current;
+            if (!iframe || !blockData?.save_js) {
+                return undefined;
+            }
+
+            const doc = iframe.contentDocument;
+            if (!doc) {
+                setError('Preview could not start because the preview frame was unavailable.');
+                return undefined;
+            }
+
+            setError('');
+            doc.open();
+            doc.write(`<!doctype html><html><head><meta charset="utf-8"><style>${PREVIEW_BASE_CSS}</style><style>${blockData.style_css || ''}</style></head><body><div id="gaig-preview-root"></div></body></html>`);
+            doc.close();
+
+            const rootNode = doc.getElementById('gaig-preview-root');
+            let reactRoot = null;
+            const resizeFrame = () => {
+                const nextHeight = Math.max((doc.documentElement?.scrollHeight || rootNode?.scrollHeight || 0) + 8, 360);
+                iframe.style.height = `${nextHeight}px`;
+            };
+
+            try {
+                const previewProps = buildPreviewProps(blockData.attributes);
+                let previewElement;
+
+                try {
+                    previewElement = executePreviewBody(blockData.save_js, previewProps);
+                } catch (saveError) {
+                    previewElement = executePreviewBody(blockData.edit_js, previewProps);
+                }
+
+                if (wp.element.createRoot) {
+                    reactRoot = wp.element.createRoot(rootNode);
+                    reactRoot.render(previewElement);
+                } else {
+                    wp.element.render(previewElement, rootNode);
+                }
+
+                iframe.style.height = '360px';
+                setTimeout(resizeFrame, 0);
+                Array.from(doc.images || []).forEach(image => {
+                    image.addEventListener('load', resizeFrame);
+                });
+            } catch (previewError) {
+                setError(previewError?.message || 'Generated code could not be rendered in the preview.');
+            }
+
+            return () => {
+                if (reactRoot && reactRoot.unmount) {
+                    reactRoot.unmount();
+                }
+            };
+        }, [blockData]);
+
+        return el('section', { className: 'gaig-rendered-preview' },
+            el('div', { className: 'gaig-rendered-preview__header' },
+                el('div', null,
+                    el('p', { className: 'gaig-attr-label' }, 'Rendered Preview'),
+                    el('p', { className: 'gaig-rendered-preview__copy' }, 'This uses generated save markup plus CSS with placeholder/default attribute values before the block is written to disk.')
+                )
+            ),
+            el('iframe', {
+                ref: iframeRef,
+                className: 'gaig-rendered-preview__frame',
+                title: `${blockData?.title || 'Generated block'} preview`,
+            }),
+            error && el('div', { className: 'gaig-rendered-preview__error' }, error)
+        );
+    }
 
     function readFileAsDataUrl(file) {
         return new Promise((resolve, reject) => {
@@ -384,6 +679,7 @@
                     }, saved ? 'Saved to WordPress' : saving ? 'Saving...' : 'Save Block')
                 )
             ),
+            el(RenderedPreview, { blockData }),
             el('div', { className: 'gaig-preview__attributes' },
                 el('p', { className: 'gaig-attr-label' }, 'Attributes'),
                 el('div', { className: 'gaig-attr-grid' },
