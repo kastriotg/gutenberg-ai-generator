@@ -1,0 +1,52 @@
+{
+    "$schema": "https://schemas.wp.org/trunk/block.json",
+    "apiVersion": 3,
+    "name": "generated/call-to-action-banner",
+    "version": "1.0.0",
+    "title": "Call to Action Banner",
+    "category": "media",
+    "description": "A banner with a headline, subtext, and a link button.",
+    "attributes": {
+        "tagline": {
+            "type": "string",
+            "default": "PREMIUM STRATEGY"
+        },
+        "headline": {
+            "type": "string",
+            "default": "Elevate Your Vision"
+        },
+        "subtext": {
+            "type": "string",
+            "default": "Redefining spatial aesthetics through structural precision and high-end editorial curation. We transform standard environments into immersive gallery-level experiences."
+        },
+        "buttonText": {
+            "type": "string",
+            "default": "Get Started"
+        },
+        "buttonLink": {
+            "type": "string",
+            "default": "#"
+        },
+        "secondaryButtonText": {
+            "type": "string",
+            "default": "View Portfolio"
+        },
+        "secondaryButtonLink": {
+            "type": "string",
+            "default": "#"
+        },
+        "imageUrl": {
+            "type": "string",
+            "default": ""
+        },
+        "imageAlt": {
+            "type": "string",
+            "default": ""
+        }
+    },
+    "supports": {
+        "html": false
+    },
+    "editorScript": "file:./index.js",
+    "style": "file:./style.css"
+}

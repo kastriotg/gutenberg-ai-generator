@@ -1,0 +1,57 @@
+{
+    "$schema": "https://schemas.wp.org/trunk/block.json",
+    "apiVersion": 3,
+    "name": "generated/hero-section",
+    "version": "1.0.0",
+    "title": "Hero Section",
+    "category": "media",
+    "description": "A responsive hero section with title, description, buttons, and an image.",
+    "attributes": {
+        "tagline": {
+            "type": "string",
+            "default": "PREMIUM STRATEGY"
+        },
+        "title": {
+            "type": "string",
+            "default": "Elevate Your Vision"
+        },
+        "description": {
+            "type": "string",
+            "default": "Redefining spatial aesthetics through structural precision and high-end editorial curation. We transform standard environments into immersive gallery-level experiences."
+        },
+        "button1Text": {
+            "type": "string",
+            "default": "Get Started"
+        },
+        "button1Url": {
+            "type": "string",
+            "default": "#"
+        },
+        "button2Text": {
+            "type": "string",
+            "default": "View Portfolio"
+        },
+        "button2Url": "string",
+        "imageUrl": {
+            "type": "string",
+            "default": ""
+        },
+        "imageAlt": {
+            "type": "string",
+            "default": ""
+        },
+        "quoteText": {
+            "type": "string",
+            "default": "\"Architecture starts when you carefully put two bricks together. There it begins.\""
+        },
+        "quoteIcon": {
+            "type": "string",
+            "default": ""
+        }
+    },
+    "supports": {
+        "html": false
+    },
+    "editorScript": "file:./index.js",
+    "style": "file:./style.css"
+}

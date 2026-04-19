@@ -1,0 +1,921 @@
+/* ============================================================
+   Gutenberg AI Block Generator — Admin Styles
+   Aesthetic: Dark industrial / terminal with sharp accents
+   ============================================================ */
+
+@import url('https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&family=Syne:wght@400;600;700;800&display=swap');
+
+:root {
+    --gaig-bg:          #0d0f14;
+    --gaig-surface:     #161920;
+    --gaig-surface-2:   #1e2230;
+    --gaig-border:      #2a2f3e;
+    --gaig-accent:      #7fff6e;   /* electric green */
+    --gaig-accent-dim:  #3a6635;
+    --gaig-blue:        #4e9eff;
+    --gaig-text:        #e8eaf0;
+    --gaig-text-muted:  #6b7280;
+    --gaig-danger:      #ff5f5f;
+    --gaig-radius:      6px;
+    --gaig-font-ui:     'Syne', sans-serif;
+    --gaig-font-mono:   'IBM Plex Mono', monospace;
+}
+
+/* ── Reset / Scope ─────────────────────────────────────────── */
+#gaig-app *, #gaig-app *::before, #gaig-app *::after { box-sizing: border-box; }
+#gaig-app {
+    font-family:     var(--gaig-font-ui);
+    background:      var(--gaig-bg);
+    color:           var(--gaig-text);
+    min-height:      100vh;
+    margin:          0 -20px -10px;     /* bleed over WP admin padding */
+    padding-bottom:  60px;
+}
+
+/* ── Header ─────────────────────────────────────────────────── */
+.gaig-header {
+    display:         flex;
+    align-items:     center;
+    justify-content: space-between;
+    padding:         20px 32px;
+    border-bottom:   1px solid var(--gaig-border);
+    background:      var(--gaig-surface);
+    position:        sticky;
+    top: 32px;       /* below WP admin bar */
+    z-index:         100;
+}
+
+.gaig-header__brand {
+    display:     flex;
+    align-items: center;
+    gap:         14px;
+}
+
+.gaig-header__icon {
+    font-size:   2rem;
+    color:       var(--gaig-accent);
+    line-height: 1;
+    filter:      drop-shadow(0 0 8px var(--gaig-accent));
+}
+
+.gaig-header__brand h1 {
+    font-size:   1.25rem;
+    font-weight: 800;
+    margin:      0;
+    letter-spacing: -0.02em;
+    color:       var(--gaig-text);
+    text-shadow: none;
+}
+
+.gaig-header__brand p {
+    font-size:   0.72rem;
+    color:       var(--gaig-text-muted);
+    margin:      2px 0 0;
+    font-family: var(--gaig-font-mono);
+    letter-spacing: 0.06em;
+}
+
+/* ── Tab nav ─────────────────────────────────────────────────── */
+.gaig-header__nav { display: flex; gap: 4px; }
+
+.gaig-tab-btn {
+    background:    transparent;
+    border:        1px solid transparent;
+    color:         var(--gaig-text-muted);
+    font-family:   var(--gaig-font-mono);
+    font-size:     0.78rem;
+    letter-spacing: 0.05em;
+    padding:       8px 16px;
+    border-radius: var(--gaig-radius);
+    cursor:        pointer;
+    transition:    all 0.15s;
+}
+
+.gaig-tab-btn:hover { color: var(--gaig-text); background: var(--gaig-surface-2); }
+
+.gaig-tab-btn.is-active {
+    color:      var(--gaig-accent);
+    border-color: var(--gaig-accent-dim);
+    background: rgba(127,255,110,0.06);
+}
+
+/* ── Notice wrap ─────────────────────────────────────────────── */
+.gaig-notice-wrap { padding: 12px 32px 0; }
+
+/* ── Section title ───────────────────────────────────────────── */
+.gaig-section-title {
+    font-size:   0.68rem;
+    font-family: var(--gaig-font-mono);
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    color:       var(--gaig-text-muted);
+    margin-bottom: 16px;
+}
+
+/* ── Generator Tab ───────────────────────────────────────────── */
+.gaig-generator { padding: 32px; max-width: 900px; }
+
+.gaig-generator__prompt-area {
+    background:  var(--gaig-surface);
+    border:      1px solid var(--gaig-border);
+    border-radius: 10px;
+    padding:     24px;
+}
+
+/* Override WP textarea */
+.gaig-generator__prompt-area .components-textarea-control__input {
+    background:  var(--gaig-surface-2) !important;
+    border:      1px solid var(--gaig-border) !important;
+    border-radius: var(--gaig-radius) !important;
+    color:       var(--gaig-text) !important;
+    font-family: var(--gaig-font-mono) !important;
+    font-size:   0.9rem !important;
+    resize:      vertical;
+}
+
+.gaig-generator__prompt-area .components-textarea-control__input:focus {
+    border-color: var(--gaig-accent) !important;
+    box-shadow:   0 0 0 2px rgba(127,255,110,0.15) !important;
+    outline: none !important;
+}
+
+.gaig-generator__prompt-area .components-base-control__label {
+    color: var(--gaig-text-muted) !important;
+    font-family: var(--gaig-font-mono) !important;
+    font-size: 0.72rem !important;
+    letter-spacing: 0.06em;
+}
+
+/* ── Examples ────────────────────────────────────────────────── */
+.gaig-examples {
+    display:     flex;
+    flex-wrap:   wrap;
+    gap:         8px;
+    margin-top:  14px;
+    align-items: center;
+}
+
+.gaig-examples__label {
+    font-family: var(--gaig-font-mono);
+    font-size:   0.7rem;
+    color:       var(--gaig-text-muted);
+    letter-spacing: 0.08em;
+    flex-shrink: 0;
+}
+
+.gaig-example-chip {
+    background:  var(--gaig-surface-2);
+    border:      1px solid var(--gaig-border);
+    border-radius: 50px;
+    color:       var(--gaig-text-muted);
+    font-size:   0.72rem;
+    font-family: var(--gaig-font-ui);
+    padding:     5px 12px;
+    cursor:      pointer;
+    transition:  all 0.15s;
+    max-width:   280px;
+    overflow:    hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+}
+
+.gaig-example-chip:hover {
+    border-color: var(--gaig-accent-dim);
+    color:        var(--gaig-accent);
+    background:   rgba(127,255,110,0.05);
+}
+
+/* ── Generate button ─────────────────────────────────────────── */
+.gaig-generator__actions { margin-top: 20px; }
+
+.gaig-reference {
+    margin-top: 18px;
+    padding: 16px;
+    border: 1px dashed var(--gaig-border);
+    border-radius: 10px;
+    background: rgba(255,255,255,0.02);
+}
+
+.gaig-reference__header {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    gap: 16px;
+}
+
+.gaig-reference__copy {
+    margin: 0;
+    color: var(--gaig-text-muted);
+    font-size: 0.8rem;
+    line-height: 1.5;
+    max-width: 560px;
+}
+
+.gaig-upload-btn {
+    position: relative;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-width: 132px;
+    padding: 10px 16px;
+    border-radius: var(--gaig-radius);
+    border: 1px solid var(--gaig-border);
+    background: var(--gaig-surface-2);
+    color: var(--gaig-text);
+    cursor: pointer;
+    font-family: var(--gaig-font-ui);
+    font-size: 0.8rem;
+    font-weight: 700;
+    transition: all 0.15s;
+}
+
+.gaig-upload-btn:hover {
+    border-color: var(--gaig-accent-dim);
+    color: var(--gaig-accent);
+}
+
+.gaig-upload-btn.is-loading {
+    opacity: 0.7;
+    pointer-events: none;
+}
+
+.gaig-upload-btn input {
+    position: absolute;
+    inset: 0;
+    opacity: 0;
+    cursor: pointer;
+}
+
+.gaig-reference__summary {
+    display: flex;
+    justify-content: space-between;
+    gap: 12px;
+    margin-top: 14px;
+    align-items: center;
+}
+
+.gaig-reference__count {
+    color: var(--gaig-accent);
+    font-family: var(--gaig-font-mono);
+    font-size: 0.72rem;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    flex-shrink: 0;
+}
+
+.gaig-reference__grid {
+    margin-top: 14px;
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+    gap: 12px;
+}
+
+.gaig-reference__card {
+    display: grid;
+    grid-template-columns: 104px 1fr auto;
+    gap: 14px;
+    align-items: center;
+    padding: 12px;
+    border-radius: 8px;
+    background: var(--gaig-surface-2);
+    border: 1px solid var(--gaig-border);
+}
+
+.gaig-reference__thumb {
+    width: 104px;
+    height: 78px;
+    object-fit: cover;
+    border-radius: 6px;
+    border: 1px solid var(--gaig-border);
+    background: var(--gaig-bg);
+}
+
+.gaig-reference__meta {
+    min-width: 0;
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+}
+
+.gaig-reference__meta strong,
+.gaig-reference__meta span,
+.gaig-reference__meta p {
+    overflow-wrap: anywhere;
+}
+
+.gaig-reference__meta strong {
+    color: var(--gaig-text);
+    font-size: 0.84rem;
+}
+
+.gaig-reference__meta span,
+.gaig-reference__meta p {
+    margin: 0;
+    color: var(--gaig-text-muted);
+    font-size: 0.74rem;
+    line-height: 1.5;
+}
+
+.gaig-generate-btn.components-button {
+    background:  var(--gaig-accent) !important;
+    color:       #0a1a08 !important;
+    border:      none !important;
+    font-family: var(--gaig-font-ui) !important;
+    font-weight: 700 !important;
+    font-size:   0.9rem !important;
+    padding:     10px 28px !important;
+    border-radius: var(--gaig-radius) !important;
+    letter-spacing: 0.02em;
+    box-shadow:  0 0 20px rgba(127,255,110,0.25);
+    transition:  all 0.2s;
+}
+
+.gaig-generate-btn.components-button:hover:not(:disabled) {
+    box-shadow:  0 0 30px rgba(127,255,110,0.45);
+    transform:   translateY(-1px);
+}
+
+.gaig-generate-btn.components-button:disabled { opacity: 0.45; }
+
+/* ── Loading ─────────────────────────────────────────────────── */
+.gaig-loading {
+    display:     flex;
+    align-items: center;
+    gap:         12px;
+    padding:     24px;
+    color:       var(--gaig-text-muted);
+    font-family: var(--gaig-font-mono);
+    font-size:   0.85rem;
+    animation:   pulse 1.5s ease-in-out infinite;
+}
+
+@keyframes pulse { 0%,100% { opacity:1 } 50% { opacity:0.5 } }
+
+/* ── Block Preview ───────────────────────────────────────────── */
+.gaig-preview {
+    margin-top:  24px;
+    background:  var(--gaig-surface);
+    border:      1px solid var(--gaig-accent-dim);
+    border-radius: 10px;
+    overflow:    hidden;
+    animation:   slideIn 0.3s ease;
+}
+
+@keyframes slideIn { from { opacity:0; transform: translateY(8px) } to { opacity:1; transform:none } }
+
+.gaig-preview__header {
+    display:     flex;
+    align-items: flex-start;
+    justify-content: space-between;
+    padding:     20px 24px;
+    border-bottom: 1px solid var(--gaig-border);
+    gap:         16px;
+}
+
+.gaig-preview__meta h2 {
+    font-size:   1.2rem;
+    font-weight: 700;
+    margin:      6px 0 4px;
+    color:       var(--gaig-text);
+}
+
+.gaig-preview__desc {
+    font-size:   0.82rem;
+    color:       var(--gaig-text-muted);
+    margin:      0;
+    font-family: var(--gaig-font-mono);
+}
+
+.gaig-preview__actions { display: flex; gap: 8px; align-items: center; flex-shrink: 0; }
+
+/* Save button */
+.gaig-save-btn.components-button {
+    font-family: var(--gaig-font-ui) !important;
+    font-weight: 600 !important;
+}
+
+.gaig-save-btn.is-saved.components-button {
+    background: var(--gaig-accent-dim) !important;
+    color:      var(--gaig-accent) !important;
+    border-color: var(--gaig-accent-dim) !important;
+}
+
+/* ── Attributes ──────────────────────────────────────────────── */
+.gaig-preview__attributes { padding: 16px 24px; border-bottom: 1px solid var(--gaig-border); }
+
+.gaig-attr-label {
+    font-family: var(--gaig-font-mono);
+    font-size:   0.65rem;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color:       var(--gaig-text-muted);
+    margin:      0 0 10px;
+}
+
+.gaig-attr-grid { display: flex; flex-wrap: wrap; gap: 8px; }
+
+.gaig-attr-chip {
+    display:      flex;
+    align-items:  center;
+    gap:          6px;
+    background:   var(--gaig-surface-2);
+    border:       1px solid var(--gaig-border);
+    border-radius: 4px;
+    padding:      4px 10px;
+}
+
+.gaig-attr-name {
+    font-family: var(--gaig-font-mono);
+    font-size:   0.75rem;
+    color:       var(--gaig-blue);
+}
+
+.gaig-attr-type {
+    font-family: var(--gaig-font-mono);
+    font-size:   0.68rem;
+    color:       var(--gaig-text-muted);
+    background:  var(--gaig-bg);
+    padding:     1px 6px;
+    border-radius: 3px;
+}
+
+/* ── Code Viewer ─────────────────────────────────────────────── */
+.gaig-code-viewer { padding: 16px 24px; display: flex; flex-direction: column; gap: 12px; }
+
+.gaig-chat {
+    padding: 16px 24px 20px;
+    border-bottom: 1px solid var(--gaig-border);
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+}
+
+.gaig-chat__header {
+    display: flex;
+    justify-content: space-between;
+    gap: 12px;
+    align-items: center;
+}
+
+.gaig-chat__hint {
+    color: var(--gaig-text-muted);
+    font-family: var(--gaig-font-mono);
+    font-size: 0.68rem;
+}
+
+.gaig-chat__messages {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+}
+
+.gaig-chat__message {
+    padding: 12px 14px;
+    border-radius: 8px;
+    border: 1px solid var(--gaig-border);
+    background: var(--gaig-surface-2);
+}
+
+.gaig-chat__message.is-user {
+    background: rgba(78,158,255,0.08);
+    border-color: rgba(78,158,255,0.28);
+}
+
+.gaig-chat__message.is-assistant {
+    background: rgba(127,255,110,0.06);
+    border-color: rgba(127,255,110,0.18);
+}
+
+.gaig-chat__role {
+    display: inline-block;
+    margin-bottom: 6px;
+    font-family: var(--gaig-font-mono);
+    font-size: 0.65rem;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: var(--gaig-text-muted);
+}
+
+.gaig-chat__message p {
+    margin: 0;
+    color: var(--gaig-text);
+    line-height: 1.5;
+}
+
+.gaig-chat__composer .components-textarea-control__input {
+    min-height: 96px;
+    background: var(--gaig-bg) !important;
+    border: 1px solid var(--gaig-border) !important;
+    border-radius: var(--gaig-radius) !important;
+    color: var(--gaig-text) !important;
+    font-family: var(--gaig-font-mono) !important;
+    font-size: 0.8rem !important;
+}
+
+.gaig-chat__composer .components-textarea-control__input:focus {
+    border-color: var(--gaig-accent) !important;
+    box-shadow: 0 0 0 2px rgba(127,255,110,0.15) !important;
+}
+
+.gaig-chat__actions {
+    display: flex;
+    justify-content: flex-end;
+    margin-top: 10px;
+}
+
+.gaig-code-section { }
+
+.gaig-code-label {
+    font-family: var(--gaig-font-mono);
+    font-size:   0.68rem;
+    color:       var(--gaig-accent);
+    letter-spacing: 0.1em;
+    margin-bottom: 6px;
+}
+
+.gaig-code-block {
+    background:  var(--gaig-bg);
+    border:      1px solid var(--gaig-border);
+    border-radius: var(--gaig-radius);
+    padding:     14px 16px;
+    font-family: var(--gaig-font-mono);
+    font-size:   0.75rem;
+    color:       #c9d1e0;
+    overflow-x:  auto;
+    white-space: pre;
+    max-height:  220px;
+    overflow-y:  auto;
+    line-height: 1.6;
+    margin:      0;
+}
+
+/* ── Badge ───────────────────────────────────────────────────── */
+.gaig-badge {
+    display:     inline-block;
+    font-family: var(--gaig-font-mono);
+    font-size:   0.62rem;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    background:  rgba(127,255,110,0.1);
+    color:       var(--gaig-accent);
+    border:      1px solid var(--gaig-accent-dim);
+    border-radius: 3px;
+    padding:     2px 8px;
+}
+
+.gaig-badge--green { background: rgba(127,255,110,0.12); }
+
+/* ── Library Tab ─────────────────────────────────────────────── */
+.gaig-library { padding: 32px; }
+
+.gaig-library__grid {
+    display:               grid;
+    grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+    gap:                   16px;
+}
+
+.gaig-block-card {
+    background:  var(--gaig-surface);
+    border:      1px solid var(--gaig-border);
+    border-radius: 10px;
+    padding:     20px;
+    display:     flex;
+    gap:         14px;
+    align-items: flex-start;
+    transition:  border-color 0.15s;
+}
+
+.gaig-block-card:hover { border-color: var(--gaig-accent-dim); }
+
+.gaig-block-card__icon {
+    font-size:   1.6rem;
+    color:       var(--gaig-accent);
+    opacity:     0.6;
+    flex-shrink: 0;
+    line-height: 1;
+}
+
+.gaig-block-card__info { flex: 1; min-width: 0; }
+
+.gaig-block-card__info h4 {
+    font-size:   0.95rem;
+    font-weight: 700;
+    margin:      0 0 4px;
+    color:       var(--gaig-text);
+}
+
+.gaig-block-card__info code {
+    font-family: var(--gaig-font-mono);
+    font-size:   0.68rem;
+    color:       var(--gaig-blue);
+    background:  var(--gaig-bg);
+    padding:     2px 6px;
+    border-radius: 3px;
+    display:     block;
+    margin-bottom: 6px;
+}
+
+.gaig-block-card__info p {
+    font-size:   0.78rem;
+    color:       var(--gaig-text-muted);
+    margin:      0;
+    line-height: 1.4;
+}
+
+.gaig-block-card__actions { flex-shrink: 0; }
+.gaig-block-card__actions--stack {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+}
+
+.gaig-css-editor {
+    margin-top: 14px;
+    padding-top: 14px;
+    border-top: 1px solid var(--gaig-border);
+}
+
+.gaig-css-editor__label {
+    font-family: var(--gaig-font-mono);
+    font-size: 0.68rem;
+    color: var(--gaig-accent);
+    letter-spacing: 0.1em;
+    margin-bottom: 8px;
+}
+
+.gaig-css-editor .components-textarea-control__input {
+    min-height: 260px;
+    background: var(--gaig-bg) !important;
+    border: 1px solid var(--gaig-border) !important;
+    border-radius: var(--gaig-radius) !important;
+    color: var(--gaig-text) !important;
+    font-family: var(--gaig-font-mono) !important;
+    font-size: 0.75rem !important;
+    line-height: 1.6 !important;
+}
+
+.gaig-css-editor .components-textarea-control__input:focus {
+    border-color: var(--gaig-accent) !important;
+    box-shadow: 0 0 0 2px rgba(127,255,110,0.15) !important;
+}
+
+.gaig-css-editor__actions {
+    display: flex;
+    gap: 8px;
+    margin-top: 10px;
+}
+
+/* ── Empty state ─────────────────────────────────────────────── */
+.gaig-empty {
+    text-align:  center;
+    padding:     80px 32px;
+    color:       var(--gaig-text-muted);
+}
+
+.gaig-empty__icon {
+    font-size:   3rem;
+    opacity:     0.3;
+    margin-bottom: 16px;
+}
+
+.gaig-empty h3 { font-size: 1.1rem; margin: 0 0 8px; color: var(--gaig-text); }
+.gaig-empty p  { font-size: 0.85rem; font-family: var(--gaig-font-mono); }
+
+/* ── Settings Tab ────────────────────────────────────────────── */
+.gaig-settings { padding: 32px; max-width: 100%; display:flex; flex-wrap: wrap; gap: 24px; }
+
+.gaig-settings__card {
+    background:  var(--gaig-surface);
+    border:      1px solid var(--gaig-border);
+    border-radius: 10px;
+    padding:     28px;
+}
+.gaig-settings__card:first-child {
+    width: 100%;
+}
+.gaig-settings__card:not(:first-child) {
+    width: 30%;
+}
+.gaig-settings__card h3 {
+    font-size:   1rem;
+    font-weight: 700;
+    margin:      0 0 12px;
+}
+
+.gaig-settings__info {
+    font-size:   0.82rem;
+    color:       var(--gaig-text-muted);
+    margin:      0 0 20px;
+    line-height: 1.6;
+}
+
+.gaig-settings__info a { color: var(--gaig-blue); text-decoration: none; }
+.gaig-settings__info a:hover { text-decoration: underline; }
+
+.gaig-settings__current {
+    display:     flex;
+    align-items: center;
+    gap:         10px;
+    margin-bottom: 16px;
+    padding:     10px 14px;
+    background:  var(--gaig-bg);
+    border-radius: var(--gaig-radius);
+    border:      1px solid var(--gaig-accent-dim);
+    overflow: hidden;
+}
+
+.gaig-settings__current code {
+    font-family: var(--gaig-font-mono);
+    font-size:   0.8rem;
+    color:       var(--gaig-text-muted);
+}
+
+.gaig-settings__actions {
+    display: flex;
+    justify-content: flex-end;
+    margin-top: 12px;
+}
+
+/* WP Component overrides for dark theme */
+.gaig-settings .components-base-control__label,
+.gaig-generator__prompt-area .components-base-control__label {
+    color: var(--gaig-text-muted) !important;
+}
+
+.gaig-settings .components-text-control__input {
+    background:  var(--gaig-surface-2) !important;
+    border:      1px solid var(--gaig-border) !important;
+    color:       var(--gaig-text) !important;
+    border-radius: var(--gaig-radius) !important;
+}
+
+.gaig-settings .components-text-control__input:focus {
+    border-color: var(--gaig-accent) !important;
+    box-shadow:   0 0 0 2px rgba(127,255,110,0.15) !important;
+}
+
+/* Scrollbar */
+#gaig-app ::-webkit-scrollbar { width: 6px; height: 6px; }
+#gaig-app ::-webkit-scrollbar-track { background: var(--gaig-bg); }
+#gaig-app ::-webkit-scrollbar-thumb { background: var(--gaig-border); border-radius: 3px; }
+#gaig-app ::-webkit-scrollbar-thumb:hover { background: var(--gaig-text-muted); }
+
+/* ============================================================
+   v2 — Provider selector styles
+   ============================================================ */
+
+/* Header center pill showing active provider */
+.gaig-header__center {
+    position: absolute;
+    left: 50%;
+    transform: translateX(-50%);
+}
+
+.gaig-provider-pill {
+    display:     flex;
+    align-items: center;
+    gap:         6px;
+    background:  var(--gaig-surface-2);
+    border:      1px solid var(--prov-color, var(--gaig-border));
+    border-radius: 50px;
+    padding:     5px 14px;
+    font-family: var(--gaig-font-mono);
+    font-size:   0.72rem;
+    color:       var(--prov-color, var(--gaig-text-muted));
+    box-shadow:  0 0 10px rgba(0,0,0,0.2);
+    transition:  border-color 0.3s, color 0.3s;
+}
+
+.gaig-provider-pill__dot {
+    width:  6px;
+    height: 6px;
+    border-radius: 50%;
+    background: var(--prov-color, var(--gaig-accent));
+    box-shadow: 0 0 6px var(--prov-color, var(--gaig-accent));
+    animation: blink 2s ease-in-out infinite;
+}
+
+@keyframes blink { 0%,100% { opacity:1 } 50% { opacity:0.3 } }
+
+/* ── Provider toggle in generator ── */
+.gaig-provider-toggle {
+    display:     flex;
+    align-items: center;
+    gap:         12px;
+    margin-bottom: 16px;
+}
+
+.gaig-provider-toggle__label {
+    font-family: var(--gaig-font-mono);
+    font-size:   0.68rem;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color:       var(--gaig-text-muted);
+    white-space: nowrap;
+}
+
+.gaig-provider-btns {
+    display: flex;
+    gap:     6px;
+}
+
+.gaig-provider-btns--wrap {
+    flex-wrap: wrap;
+}
+
+.gaig-provider-btn {
+    display:     flex;
+    align-items: center;
+    gap:         6px;
+    background:  var(--gaig-surface-2);
+    border:      1px solid var(--gaig-border);
+    border-radius: var(--gaig-radius);
+    color:       var(--gaig-text-muted);
+    font-family: var(--gaig-font-ui);
+    font-size:   0.78rem;
+    font-weight: 600;
+    padding:     7px 14px;
+    cursor:      pointer;
+    transition:  all 0.15s;
+}
+
+.gaig-provider-btn:hover {
+    border-color: var(--gaig-text-muted);
+    color:        var(--gaig-text);
+}
+
+.gaig-provider-btn.is-active {
+    border-color: var(--prov-color, var(--gaig-accent));
+    color:        var(--prov-color, var(--gaig-accent));
+    background:   color-mix(in srgb, var(--prov-color, var(--gaig-accent)) 10%, transparent);
+    box-shadow:   0 0 12px color-mix(in srgb, var(--prov-color, var(--gaig-accent)) 20%, transparent);
+}
+
+/* Large variant for settings page */
+.gaig-provider-btns--large .gaig-provider-btn {
+    padding:   12px 22px;
+    font-size: 0.9rem;
+}
+
+.gaig-provider-btns--large .gaig-provider-btn__logo {
+    font-size: 1.1rem;
+}
+
+/* ── Generate button dynamic color ── */
+.gaig-generate-btn.components-button {
+    background: var(--prov-color, var(--gaig-accent)) !important;
+    color:      #0a1a08 !important;
+    box-shadow: 0 0 20px color-mix(in srgb, var(--prov-color, var(--gaig-accent)) 35%, transparent);
+}
+
+.gaig-generate-btn.components-button:hover:not(:disabled) {
+    box-shadow: 0 0 30px color-mix(in srgb, var(--prov-color, var(--gaig-accent)) 55%, transparent);
+    transform:  translateY(-1px);
+}
+
+/* ── Provider badge on preview ── */
+.gaig-preview__badges {
+    display:     flex;
+    align-items: center;
+    gap:         6px;
+    margin-bottom: 6px;
+}
+
+.gaig-badge--provider {
+    background: color-mix(in srgb, var(--prov-color, var(--gaig-accent)) 12%, transparent);
+    color:      var(--prov-color, var(--gaig-accent));
+    border-color: color-mix(in srgb, var(--prov-color, var(--gaig-accent)) 35%, transparent);
+}
+
+/* Settings page multi-card layout */
+.gaig-settings__card + .gaig-settings__card {
+    margin-top: 16px;
+}
+
+.gaig-settings__footer {
+    margin-top: 24px;
+}
+
+.gaig-provider-logo {
+    font-size: 1.1em;
+}
+
+/* Responsive header */
+@media (max-width: 860px) {
+    .gaig-header__center { display: none; }
+    .gaig-reference__header {
+        flex-direction: column;
+    }
+    .gaig-reference__summary {
+        flex-direction: column;
+        align-items: flex-start;
+    }
+    .gaig-reference__card {
+        grid-template-columns: 1fr;
+    }
+    .gaig-reference__thumb {
+        width: 100%;
+        height: auto;
+        aspect-ratio: 4 / 3;
+    }
+}
